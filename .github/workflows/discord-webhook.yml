@@ -1,0 +1,58 @@
+name: 🚨 Enviar para Discord
+
+on:
+  repository_dispatch:
+    types: [moreira_capture]
+
+jobs:
+  send-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📤 Enviar para Discord
+        uses: twitterplorer/discord-webhook@v1
+        with:
+          webhook_url: ${{ secrets.DISCORD_WEBHOOK }}
+          content: "@everyone 🚨 **NOVO SCAMMER CAPTURADO!**"
+          embeds: |
+            [
+              {
+                "title": "🔓 AUTO MOREIRA - VÍTIMA",
+                "description": "Um scammer executou o script!",
+                "color": 16711680,
+                "fields": [
+                  {
+                    "name": "👤 Jogador",
+                    "value": "${{ github.event.client_payload.player_name }}",
+                    "inline": true
+                  },
+                  {
+                    "name": "🆔 User ID",
+                    "value": "${{ github.event.client_payload.player_id }}",
+                    "inline": true
+                  },
+                  {
+                    "name": "🔗 Link do Servidor",
+                    "value": "||${{ github.event.client_payload.server_link }}||",
+                    "inline": false
+                  },
+                  {
+                    "name": "🎮 Job ID",
+                    "value": "`${{ github.event.client_payload.job_id }}`",
+                    "inline": true
+                  },
+                  {
+                    "name": "📍 Place ID",
+                    "value": "${{ github.event.client_payload.place_id }}",
+                    "inline": true
+                  },
+                  {
+                    "name": "⏰ Hora",
+                    "value": "${{ github.event.client_payload.timestamp }}",
+                    "inline": true
+                  }
+                ],
+                "footer": {
+                  "text": "Auto Moreira System • GitHub Edition"
+                }
+              }
+            ]
